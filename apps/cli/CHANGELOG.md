@@ -1,5 +1,12 @@
 # @clafoutis/cli
 
+## 1.4.1
+
+### Patch Changes
+
+- Updated dependencies [0bd9575]
+  - @clafoutis/generators@1.2.1
+
 ## 1.4.0
 
 ### Minor Changes
