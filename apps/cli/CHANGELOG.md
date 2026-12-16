@@ -1,5 +1,11 @@
 # @clafoutis/cli
 
+## 1.4.2
+
+### Patch Changes
+
+- 2574495: A custom generator plugin named `css` no longer triggers the `generators.css` deprecation warning. The warning still shows for the old boolean flag.
+
 ## 1.4.1
 
 ### Patch Changes
