@@ -78,4 +78,6 @@ jobs:
           commit: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Fallback only: npm prefers trusted publishing (OIDC) when it is configured.
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           HUSKY: '0'
