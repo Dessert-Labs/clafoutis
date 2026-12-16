@@ -1,6 +1,11 @@
 {
   "name": "@clafoutis/cli",
   "version": "1.4.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dessert-Labs/clafoutis.git",
+    "directory": "apps/cli"
+  },
   "description": "GitOps powered design system CLI - generate and sync design tokens",
   "author": "Dessert Labs",
   "license": "BUSL-1.1",

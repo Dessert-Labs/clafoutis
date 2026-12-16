@@ -1,6 +1,11 @@
 {
   "name": "@clafoutis/shared",
   "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dessert-Labs/clafoutis.git",
+    "directory": "packages/shared"
+  },
   "description": "Shared utilities for Clafoutis",
   "author": "Dessert Labs",
   "license": "BUSL-1.1",
