@@ -4,7 +4,7 @@ import path from "path";
 import tinycolor from "tinycolor2";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { generate } from "./tailwindGenerator";
+import { generate, setNestedProperty } from "./tailwindGenerator";
 
 /**
  * Tests the color/spaceRGB transform logic directly.
@@ -384,5 +384,19 @@ describe("motion token generation", () => {
     expect(baseCSS).toContain("--motion-micro-duration");
     expect(baseCSS).toContain("--motion-enter-duration");
     expect(baseCSS).toContain("--motion-exit-duration");
+  });
+});
+
+describe("setNestedProperty", () => {
+  it("keeps a token that is also a prefix under DEFAULT", () => {
+    const target: Record<string, unknown> = {};
+    setNestedProperty(target, ["accent", "fill"], "a");
+    setNestedProperty(target, ["accent", "fill", "hover"], "b");
+    setNestedProperty(target, ["bg", "x", "y"], "c");
+    setNestedProperty(target, ["bg", "x"], "d");
+    expect(target).toEqual({
+      accent: { fill: { DEFAULT: "a", hover: "b" } },
+      bg: { x: { y: "c", DEFAULT: "d" } },
+    });
   });
 });

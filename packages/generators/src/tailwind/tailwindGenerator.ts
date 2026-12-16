@@ -224,19 +224,28 @@ function toJSLiteral(value: unknown, indent = 2): string {
  * @param pathArray - Array of keys representing the path
  * @param value - The value to set (token values: strings, numbers, or nested objects)
  */
-function setNestedProperty(
+export function setNestedProperty(
   obj: Record<string, unknown>,
   pathArray: string[],
   value: unknown,
 ): void {
+  // A token can be both a value and a prefix ("accent-fill" and
+  // "accent-fill-hover"). Tailwind's DEFAULT key holds the bare value then.
   let current: Record<string, unknown> = obj;
   for (let i = 0; i < pathArray.length; i++) {
     const key = pathArray[i];
+    const existing = current[key];
     if (i === pathArray.length - 1) {
-      current[key] = value;
+      if (existing && typeof existing === "object") {
+        (existing as Record<string, unknown>).DEFAULT = value;
+      } else {
+        current[key] = value;
+      }
     } else {
-      if (!current[key]) {
+      if (existing === undefined || existing === null) {
         current[key] = {};
+      } else if (typeof existing !== "object") {
+        current[key] = { DEFAULT: existing };
       }
       current = current[key] as Record<string, unknown>;
     }
