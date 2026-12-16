@@ -1,5 +1,11 @@
 # @clafoutis/generators
 
+## 1.2.1
+
+### Patch Changes
+
+- 0bd9575: Tailwind: a token that is also a prefix of another ("accent-fill" and "accent-fill-hover") no longer crashes generation. The bare value goes under Tailwind's `DEFAULT` key.
+
 ## 1.2.0
 
 ### Minor Changes
