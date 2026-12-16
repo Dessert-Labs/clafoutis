@@ -7,6 +7,7 @@ import {
   validateConsumerFlags,
   validateConfig,
 } from '../../src/cli/validation.js';
+import * as p from '@clack/prompts';
 import { ClafoutisError } from '../../src/utils/errors.js';
 
 vi.mock('@clack/prompts', () => ({
@@ -188,5 +189,21 @@ describe('validateConfig', () => {
       expect(err).toBeInstanceOf(ClafoutisError);
       expect((err as ClafoutisError).detail).toContain('my-config.json');
     }
+  });
+
+  it('warns about a built-in css generator flag', () => {
+    validateConfig({ generators: { css: true } }, {}, 'producer.json');
+    expect(p.log.warn).toHaveBeenCalledWith(
+      expect.stringContaining('generators.css')
+    );
+  });
+
+  it('does not warn about a custom generator plugin named css', () => {
+    validateConfig(
+      { generators: { css: './generators/css.ts' } },
+      {},
+      'producer.json'
+    );
+    expect(p.log.warn).not.toHaveBeenCalled();
   });
 });

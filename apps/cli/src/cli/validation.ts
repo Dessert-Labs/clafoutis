@@ -43,9 +43,16 @@ export function required(value: string | undefined): string | undefined {
   return undefined;
 }
 
-const DEPRECATED_FIELDS: Record<string, string> = {
-  "generators.css": 'Use "generators.tailwind" instead',
-  buildDir: 'Renamed to "output"',
+const DEPRECATED_FIELDS: Record<
+  string,
+  { message: string; applies?: (value: unknown) => boolean }
+> = {
+  // A string value is a custom generator plugin named "css", which is valid.
+  "generators.css": {
+    message: 'Use "generators.tailwind" instead',
+    applies: (value) => typeof value !== "string",
+  },
+  buildDir: { message: 'Renamed to "output"' },
 };
 
 /**
@@ -86,8 +93,13 @@ export function validateConfig(
     }
   }
 
-  for (const [field, message] of Object.entries(DEPRECATED_FIELDS)) {
-    if (hasField(config, field)) {
+  for (const [field, { message, applies }] of Object.entries(
+    DEPRECATED_FIELDS,
+  )) {
+    if (
+      hasField(config, field) &&
+      (applies?.(getField(config, field)) ?? true)
+    ) {
       p.log.warn(`Deprecated field "${field}": ${message}`);
     }
   }
@@ -139,6 +151,18 @@ function findUnknownFields(
  * Checks if a config object has a field at the given dot-notation path.
  * Example: hasField(config, 'generators.css') checks config.generators.css
  */
+function getField(config: Record<string, unknown>, path: string): unknown {
+  return path
+    .split(".")
+    .reduce<unknown>(
+      (current, part) =>
+        current && typeof current === "object"
+          ? (current as Record<string, unknown>)[part]
+          : undefined,
+      config,
+    );
+}
+
 function hasField(config: Record<string, unknown>, path: string): boolean {
   const parts = path.split(".");
   let current: unknown = config;
